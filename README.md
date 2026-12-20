@@ -4,6 +4,11 @@
 
 [Русская версия](README.ru.md)
 
+> ### 📱 Want every email your AI sends to wait for your Yes on your phone?
+> **[MailLeash](https://mailleash.app)** is the ready-made app built on the same idea as this project. Your AI reads, searches and drafts your email; nothing goes out until you tap **Send** on your iPhone or Android phone. Free desktop program for Windows and Mac, no Node.js or config files needed.
+>
+> **[Get MailLeash at mailleash.app →](https://mailleash.app)**
+
 Most email integrations for AI assistants either cover only Gmail and Microsoft 365, or hand the model full control of the mailbox. `safe-imap-mcp` is a small local [MCP](https://modelcontextprotocol.io) server for the common case in between: business mailboxes on an ordinary hosting provider (cPanel, Plesk, your own mail server), where you want an assistant to search, read, draft and send, but where one wrong tool call must never wipe your inbox.
 
 - Works with any IMAP/SMTP server and with several mailboxes at once.
@@ -28,6 +33,36 @@ Most email integrations for AI assistants either cover only Gmail and Microsoft 
 | `send_email` | Sends a message, optionally as a reply in the same thread, with attachments; stores a copy in Sent | Sends mail |
 
 There is deliberately no tool to delete, move, archive or empty anything, and no tool to create or delete mailboxes.
+
+## safe-imap-mcp or MailLeash?
+
+`safe-imap-mcp` is the open-source core: a small connector for people who are happy with the command line and a JSON config, and who approve each send in Claude Desktop's own permission prompt.
+
+**[MailLeash](https://mailleash.app)** is the finished product for everyone else, and for anyone who wants a real leash on their AI:
+
+| | safe-imap-mcp | MailLeash |
+|---|---|---|
+| Price | Free, open source (MIT) | Desktop program free; phone app with a 14-day free trial |
+| Setup | Node.js, terminal, JSON config | Download, type your email address, scan a QR code |
+| Approving a send | Click in Claude Desktop's permission prompt | **Yes or No on your phone**, with Face ID, fingerprint or passcode, or in a window on your computer confirmed with Windows Hello or Touch ID |
+| Can the AI approve its own email? | Only as strong as the prompt you click | No: approval happens outside the AI's reach |
+| Away from your desk | Sends wait until you are back | Your phone buzzes; approve or decline from anywhere |
+| Emergency stop | Quit the app | **Stop** button on the phone pauses the AI at once and cancels anything waiting |
+| AI apps | Claude Desktop, Claude Code, any local MCP client | Claude (including claude.ai on the web and phone), ChatGPT and other AI apps with connectors (MCP) |
+| Passwords | In a file or an environment variable | Locked in the secure storage of Windows or macOS |
+| Deleting or moving mail | Impossible | Impossible |
+| History | `sent-log.txt` | Clear history in the app of what went out and what did not |
+
+What MailLeash adds, in short:
+
+- **Not one email leaves without you.** The AI can prepare an email, but it stays on your computer until you approve it.
+- **You see everything first:** who it goes to, what it says, what is attached. One tap to send, one tap to hold it back.
+- **Private between your devices.** Requests travel from your computer to your phone end-to-end encrypted; even the MailLeash server cannot read them.
+- **Your mail stays at home.** Emails and passwords stay on your computer. No sign-up, no ads.
+- **Works with the email you already have:** Gmail, Outlook, iCloud, Yahoo, your own company domain, any IMAP and SMTP mailbox.
+- **Alerts, a widget and a badge**, so nothing waits long. Saying No and pressing Stop always work, even without a subscription.
+
+[Download MailLeash for Windows and Mac](https://mailleash.app/download) · [App Store](https://apps.apple.com/app/id6835305841) · [Google Play](https://play.google.com/store/apps/details?id=app.mailleash) · [How it works](https://mailleash.app/#how)
 
 ## Quick start (about 3 minutes)
 
@@ -186,4 +221,4 @@ Contributions are welcome. A pull request that adds any destructive capability w
 
 ## About
 
-Built and maintained by [HighTengry](https://hightengry.kz), Astana, Kazakhstan. We use this tool in our own work and help companies put AI assistants to work with their existing systems safely.
+Built and maintained by [HighTengry](https://hightengry.kz), Astana, Kazakhstan, the makers of [MailLeash](https://mailleash.app). We use this tool in our own work and help companies put AI assistants to work with their existing systems safely.
